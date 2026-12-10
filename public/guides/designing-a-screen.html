@@ -64,7 +64,8 @@
       Building Pages lists the <a href="building-pages.html">common components</a>.</li>
     <li><strong>A component or token documented here</strong>.</li>
     <li><strong>Only then something new</strong>, built from the <a href="../foundations/color.html">foundations</a>
-      (color, typography, elevation) on React 18, MUI v5 and Emotion, as the apps are.</li>
+      (color, typography, elevation) on the React and MUI versions the app itself uses (its
+      <code>package.json</code>).</li>
   </ol>
   <p>
     Visual consistency comes before component purity: reuse the component the apps already use, even where a cleaner
@@ -74,8 +75,11 @@
   <h2 id="choices">3. Choices already made</h2>
   <p>A few things come up on most screens. Show them the way the apps already do:</p>
   <ul>
-    <li><strong>A state is an icon or a chip</strong>, such as a retired concept, with what it means in its tooltip
-      (<a href="../components/html-tooltip.html">HTMLTooltip</a>), not a sentence beside the item.</li>
+    <li><strong>A state is an icon or a chip</strong>, not a sentence beside the item: the
+      <a href="https://github.com/OpenConceptLab/oclweb3/blob/main/src/components/common/Retired.jsx">Retired</a> chip,
+      or the lock on a private repository. An icon says what it means in its tooltip, as
+      <a href="https://github.com/OpenConceptLab/oclweb3/blob/main/src/components/common/PrivateLock.jsx">PrivateLock</a>
+      does.</li>
     <li><strong>A row's actions go in its ⋮ menu</strong>, not in buttons beside its text.
       <a href="../components/kebab-menu.html">Kebab menu</a> says when to use it, and when a visible button or the
       Manage menu fits better.</li>
@@ -95,12 +99,13 @@
   <p>Don't invent a one-off for one screen. Propose an addition to the design system:</p>
   <ul>
     <li>Say what it is, why nothing that exists fits, and where else in the apps it would be used.</li>
-    <li>Draw it from the foundations (tokens, MUI v5 and Emotion), not from scratch.</li>
+    <li>Draw it from the foundations (tokens, and the app's own MUI), not from scratch.</li>
     <li>Show it apart from the feature's own screens, so it can be judged as part of the design system rather than
       as a detail of one feature.</li>
     <li>Proposals go to the design system's maintainers: an issue in
-      <a href="https://github.com/OpenConceptLab/ocl_issues/issues">OpenConceptLab/ocl_issues</a> labelled
-      <code>component/design-system</code>, or a pull request to this repository.</li>
+      <a href="https://github.com/OpenConceptLab/ocl_issues/issues">OpenConceptLab/ocl_issues</a> that says it's a
+      design-system proposal (the maintainers label it <code>component/design-system</code>), or a pull request to
+      this repository.</li>
     <li>Build it into the feature only once they agree. Add it to the design system in the same piece of work: a
       component page, or at least a card in the <a href="../components/index.html">Components</a> catalog, so the
       next screen can reuse it.</li>
@@ -108,7 +113,8 @@
 
   <h2 id="review">6. Reviewing a visual change</h2>
   <ul>
-    <li>Show the change running in a browser: a local build, a staging link, or screenshots of the real build. A
+    <li>Show the change running in a browser, a local build or a staging link the reviewer can open and use, so
+      states, focus and tooltips can be checked. Screenshots help alongside it, but don't replace it, and a
       description or a code diff alone isn't enough to judge it.</li>
     <li>For any visual choice still open, give concrete alternatives to compare, side by side, rather than an open
       question.</li>
