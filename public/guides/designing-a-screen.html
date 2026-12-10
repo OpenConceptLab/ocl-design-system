@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designing a screen · Guides · OCL v3 Design System</title>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="shortcut icon" href="../assets/favicon.ico">
+<style>
+  main.narrow ul li, main.narrow ol li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="../index.html"><img class="brand-logo" src="../assets/logo/text-stacked/BlueCircle-WhiteText.png" alt=""><span>OCL v3 Design System</span><span class="brand-sub">· Guides</span></a>
+    <nav class="site-nav">
+      <a href="../index.html">Overview</a>
+      <a href="../foundations/color.html">Foundations</a>
+      <a href="../components/index.html">Components</a>
+      <a href="../patterns/index.html">Patterns</a>
+      <a href="../gallery.html">Gallery</a>
+    </nav>
+    <div class="site-nav-right">
+      <a href="../docs/review-2026-04.md">Review</a>
+      <a href="https://github.com/OpenConceptLab/ocl-design-system">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main class="narrow">
+  <div class="breadcrumb"><a href="../index.html">Overview</a> · Guides · Designing a screen</div>
+  <h1>Designing a screen</h1>
+  <p class="page-intro">
+    How to design a new screen for the OCL web apps (TermBrowser v3 and the OCL Mapper), or change one, with this
+    design system. It applies to mockups and screenshots as much as to code, and to anyone doing the work, a person or
+    a coding agent. <a href="building-pages.html">Building Pages</a> covers the code side: the page scaffold, routing,
+    API calls and i18n.
+  </p>
+  <div class="callout">
+    <strong>Every OCL screen uses this design system.</strong>
+  </div>
+
+  <h2 id="start">1. Start from what ships</h2>
+  <p>
+    Before you draw anything, list what the screen has to show: a repository, a concept, a state, a list of results,
+    an action. For each one, find how TermBrowser v3 or the Mapper already shows it, and use that. The places to look:
+  </p>
+  <ul>
+    <li>The <a href="../components/index.html">Components</a> catalog, and each component's source in
+      <a href="https://github.com/OpenConceptLab/oclweb3/tree/main/src/components"><code>oclweb3/src/components/</code></a>.</li>
+    <li>The running apps themselves, and the current-state screenshots in the <a href="../gallery.html">Gallery</a>.</li>
+    <li>The <a href="../patterns/index.html">Patterns</a> and the status table in the
+      <a href="https://github.com/OpenConceptLab/ocl-design-system#status-table">README</a>, which say which canonical
+      designs are current and which the apps diverged from.</li>
+  </ul>
+
+  <h2 id="reuse">2. Reuse, in this order</h2>
+  <ol>
+    <li><strong>A component already in the app</strong>: oclweb3's or oclmap's own components and fixtures.
+      Building Pages lists the <a href="building-pages.html">common components</a>.</li>
+    <li><strong>A component or token documented here</strong>.</li>
+    <li><strong>Only then something new</strong>, built from the <a href="../foundations/color.html">foundations</a>
+      (color, typography, elevation) on the React and MUI versions the app itself uses (its
+      <code>package.json</code>).</li>
+  </ol>
+  <p>
+    Visual consistency comes before component purity: reuse the component the apps already use, even where a cleaner
+    one could be written.
+  </p>
+
+  <h2 id="choices">3. Choices already made</h2>
+  <p>A few things come up on most screens. Show them the way the apps already do:</p>
+  <ul>
+    <li><strong>A state is an icon or a chip, with what it means in its tooltip</strong>, not a sentence beside the
+      item, as with <a href="https://github.com/OpenConceptLab/oclweb3/blob/main/src/components/common/PrivateLock.jsx">PrivateLock</a>,
+      the lock on a private repository. The
+      <a href="https://github.com/OpenConceptLab/oclweb3/blob/main/src/components/common/Retired.jsx">Retired</a> chip
+      has no tooltip yet: giving it one is a change to the shared component, proposed as in
+      <a href="#propose">section 5</a>, not a wrapper added on one screen.</li>
+    <li><strong>A row's actions go in its ⋮ menu</strong>, not in buttons beside its text.
+      <a href="../components/kebab-menu.html">Kebab menu</a> says when to use it, and when a visible button or the
+      Manage menu fits better.</li>
+    <li><strong>Words</strong> follow the glossary in <a href="localization.html">Localization</a>, so a Source,
+      Collection or Expansion is called the same thing everywhere.</li>
+  </ul>
+
+  <h2 id="hand-over">4. Hand over the screen with its component list</h2>
+  <p>
+    With a mockup, a screenshot or a pull request, list each part of the screen and the existing component or token
+    behind it, such as <code>RepoChip</code> for the repository, <code>TableResults</code> for the results and the
+    ⋮ menu for row actions. Mark anything new. A reviewer can then check the reuse at a glance, and whoever builds it
+    doesn't have to guess.
+  </p>
+
+  <h2 id="propose">5. When nothing fits, propose an addition</h2>
+  <p>Don't invent a one-off for one screen. Propose an addition to the design system:</p>
+  <ul>
+    <li>Say what it is, why nothing that exists fits, and where else in the apps it would be used.</li>
+    <li>Draw it from the foundations (tokens, and the app's own MUI), not from scratch.</li>
+    <li>Show it apart from the feature's own screens.</li>
+    <li>Proposals go to the design system's maintainers: an issue in
+      <a href="https://github.com/OpenConceptLab/ocl_issues/issues">OpenConceptLab/ocl_issues</a> that says it's a
+      design-system proposal (the maintainers label it <code>component/design-system</code>), or a pull request to
+      this repository.</li>
+    <li>Build it into the feature only once they agree. Add it to the design system in the same piece of work: a
+      component page, or at least a card in the <a href="../components/index.html">Components</a> catalog, so the
+      next screen can reuse it.</li>
+  </ul>
+
+  <h2 id="review">6. Reviewing a visual change</h2>
+  <ul>
+    <li>Show the change running in a browser, a local build or a staging link the reviewer can open and use, so
+      states, focus and tooltips can be checked. Screenshots go alongside it, not in its place.</li>
+    <li>For any visual choice still open, give concrete alternatives to compare, side by side, rather than an open
+      question.</li>
+  </ul>
+</main>
+</body>
+</html>
