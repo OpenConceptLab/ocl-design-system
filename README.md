@@ -92,6 +92,7 @@ npm run preview      # Preview the built site locally
 | [Typography](public/foundations/typography.html) | MUI type scale with Roboto specimens |
 | [Elevation](public/foundations/elevation.html) | Material 3 shadow levels |
 | [Logo](public/foundations/logo.html) | OCL logo variants and brand assets |
+| [Designing a screen](public/guides/designing-a-screen.html) | How to design or change a screen with the design system: reuse order, the component list to hand over, proposing an addition, reviewing a visual change |
 | [Localization](public/guides/localization.html) | Rules for assembling translated text; cross-language glossary of canonical OCL terms |
 | [Gallery](public/gallery.html) | 131 Zeplin screenshots browsable by section |
 | [Patterns](public/patterns/index.html) | Screen-level compositions (stubs) |
@@ -221,6 +222,7 @@ Feedback on the TBv2 collection versions and expansions page that any redesign m
 
 ## How to contribute
 
+- **Proposing a new component or pattern:** follow [Designing a screen](public/guides/designing-a-screen.html#propose). Open an issue in [`ocl_issues`](https://github.com/OpenConceptLab/ocl_issues/issues) labelled `component/design-system`, or a pull request here, and add the agreed addition to this site in the same piece of work.
 - **Adding a new canonical design:** drop the PNG into `designs/`. If it changes the answer on any open decision, update the status table and Open Decisions section in this README.
 - **Marking an existing design as divergent:** add a current-state screenshot to `tbv3-screenshots/` and add a row (or update an existing one) in the status table.
 - **Recording a decision:** prefer editing this README over adding a new doc. If the write-up gets long, break it out into its own file under `docs/` and link from here.
