@@ -76,10 +76,11 @@
   <p>A few things come up on most screens. Show them the way the apps already do:</p>
   <ul>
     <li><strong>A state is an icon or a chip, with what it means in its tooltip</strong>, not a sentence beside the
-      item. <a href="https://github.com/OpenConceptLab/oclweb3/blob/main/src/components/common/PrivateLock.jsx">PrivateLock</a>,
-      the lock on a private repository, shows the pattern: an icon in an MUI <code>Tooltip</code>. The
+      item, as with <a href="https://github.com/OpenConceptLab/oclweb3/blob/main/src/components/common/PrivateLock.jsx">PrivateLock</a>,
+      the lock on a private repository. The
       <a href="https://github.com/OpenConceptLab/oclweb3/blob/main/src/components/common/Retired.jsx">Retired</a> chip
-      has no tooltip yet, so a screen that reuses it wraps it in one the same way.</li>
+      has no tooltip yet: giving it one is a change to the shared component, proposed as in
+      <a href="#propose">section 5</a>, not a wrapper added on one screen.</li>
     <li><strong>A row's actions go in its ⋮ menu</strong>, not in buttons beside its text.
       <a href="../components/kebab-menu.html">Kebab menu</a> says when to use it, and when a visible button or the
       Manage menu fits better.</li>
