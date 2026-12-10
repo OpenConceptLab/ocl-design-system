@@ -40,8 +40,7 @@
     API calls and i18n.
   </p>
   <div class="callout">
-    <strong>Every OCL screen uses this design system.</strong> When a screen needs something the design system doesn't
-    have yet, propose it as an addition to the design system (below), rather than drawing a one-off for that screen.
+    <strong>Every OCL screen uses this design system.</strong>
   </div>
 
   <h2 id="start">1. Start from what ships</h2>
@@ -69,7 +68,7 @@
   </ol>
   <p>
     Visual consistency comes before component purity: reuse the component the apps already use, even where a cleaner
-    one could be written. Something composed for one screen still uses the foundations' colors, type and elevation.
+    one could be written.
   </p>
 
   <h2 id="choices">3. Choices already made</h2>
@@ -101,8 +100,7 @@
   <ul>
     <li>Say what it is, why nothing that exists fits, and where else in the apps it would be used.</li>
     <li>Draw it from the foundations (tokens, and the app's own MUI), not from scratch.</li>
-    <li>Show it apart from the feature's own screens, so it can be judged as part of the design system rather than
-      as a detail of one feature.</li>
+    <li>Show it apart from the feature's own screens.</li>
     <li>Proposals go to the design system's maintainers: an issue in
       <a href="https://github.com/OpenConceptLab/ocl_issues/issues">OpenConceptLab/ocl_issues</a> that says it's a
       design-system proposal (the maintainers label it <code>component/design-system</code>), or a pull request to
@@ -115,8 +113,7 @@
   <h2 id="review">6. Reviewing a visual change</h2>
   <ul>
     <li>Show the change running in a browser, a local build or a staging link the reviewer can open and use, so
-      states, focus and tooltips can be checked. Screenshots help alongside it, but don't replace it, and a
-      description or a code diff alone isn't enough to judge it.</li>
+      states, focus and tooltips can be checked. Screenshots go alongside it, not in its place.</li>
     <li>For any visual choice still open, give concrete alternatives to compare, side by side, rather than an open
       question.</li>
   </ul>
